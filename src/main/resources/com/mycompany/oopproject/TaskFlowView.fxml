@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/27"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.oopproject.TaskFlowController"
+            style="-fx-background-color: #f8fafc;">
+
+    <top>
+
+        <VBox spacing="10"
+              style="-fx-background-color: #2563eb;">
+
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <Label text="TASKFLOW"
+                   style="-fx-font-size: 28px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Task Management Dashboard"
+                   style="-fx-font-size: 14px;
+                          -fx-text-fill: white;"/>
+
+        </VBox>
+
+    </top>
+
+    <center>
+
+        <VBox spacing="15">
+
+            <padding>
+                <Insets top="25" right="25" bottom="25" left="25"/>
+            </padding>
+
+            <Label text="Tambah Tugas"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;"/>
+
+            <GridPane hgap="15" vgap="12">
+
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Nama Tugas:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="namaTugasField"
+                           promptText="Masukkan nama tugas"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Jenis Tugas:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="jenisTugasCombo"
+                          maxWidth="Infinity"
+                          GridPane.rowIndex="1"
+                          GridPane.columnIndex="1"/>
+
+                <Label text="Mata Kuliah:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="mataKuliahField"
+                           promptText="Masukkan mata kuliah"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Deadline:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <DatePicker fx:id="deadlinePicker"
+                            maxWidth="Infinity"
+                            GridPane.rowIndex="3"
+                            GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <HBox spacing="10">
+
+                <Button text="Tambah Tugas"
+                        onAction="#handleTambahTugas"
+                        style="-fx-background-color: #2563eb;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <Button text="Hapus Tugas"
+                        onAction="#handleHapusTugas"
+                        style="-fx-background-color: #dc2626;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Ubah Status"
+                        onAction="#handleToggleStatus"
+                        style="-fx-background-color: #16a34a;
+                               -fx-text-fill: white;"/>
+
+                <Button text="Refresh"
+                        onAction="#handleRefresh"/>
+
+            </HBox>
+
+            <Separator/>
+
+            <Label text="Daftar Tugas"
+                   style="-fx-font-size: 20px;
+                          -fx-font-weight: bold;"/>
+
+            <TableView fx:id="tugasTable"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="namaColumn"
+                                 text="Nama Tugas"
+                                 prefWidth="250"/>
+
+                    <TableColumn fx:id="deadlineColumn"
+                                 text="Deadline"
+                                 prefWidth="150"/>
+
+                    <TableColumn fx:id="jenisColumn"
+                                 text="Jenis"
+                                 prefWidth="150"/>
+
+                    <TableColumn fx:id="statusColumn"
+                                 text="Status"
+                                 prefWidth="150"/>
+
+                </columns>
+
+            </TableView>
+
+            <HBox spacing="25">
+
+                <Label fx:id="totalTugasLabel"
+                       text="Total Tugas: 0"
+                       style="-fx-font-weight: bold;"/>
+
+                <Label fx:id="selesaiLabel"
+                       text="Tugas Selesai: 0"
+                       style="-fx-font-weight: bold;"/>
+
+            </HBox>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>

@@ -59,7 +59,13 @@ public class ManajemenTugas {
             count += 1;
         }
     }
-    
+    public void backupTugas() {
+    FileManager.backup(listTugas);
+    }
+
+    public void restoreTugas() {
+        listTugas = FileManager.restore();
+    }
     public void cekTugasTerlewat(){
         LocalDate hariIni = LocalDate.now();
         tugasTerlewat.clear();

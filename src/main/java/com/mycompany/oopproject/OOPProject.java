@@ -70,6 +70,8 @@ public class OOPProject {
         "Tampilkan tugas",
         "Ubah status tugas",
         "Tampilkan tugas terlewat",
+        "Backup Data",
+        "Restore Data",
         "Rekap Tugas Mata Kuliah",
         "Exit"
         };
@@ -150,10 +152,15 @@ public class OOPProject {
                 manager.tampilkanTugasTerlewat();
                 // tampilkan tugas terlewat
                 break;
-            case 5: 
-                manager.rekapTugasPerMataKuliah();
+           case 5:
+                manager.backupTugas();
                 break;
+
             case 6:
+                manager.restoreTugas();
+                break;
+
+            case 7:
                 sout("Program selesai.");
                 scan.close();
                 return;
